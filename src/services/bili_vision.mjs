@@ -176,8 +176,11 @@ async function downloadStream(url, dest) {
 }
 
 
-/** 场景转场时间点：ffmpeg 的 scene 分数，够用且零依赖（PySceneDetect 更准但吃 100–180MB 内存） */
-function sceneTimes(file, threshold = 0.3, max = 40) {
+/** 场景转场时间点：优先 PySceneDetect（更准），不可用就退回 ffmpeg 的 scene 分数 */
+function sceneTimes(file, threshold = 0.3, max = 40, durSec = 0) {
+  // 太短的视频不值得开 Python 扫一遍（要 20 秒以上），直接交给均匀采样
+  const fromPython = durSec > 90 ? sceneTimesPy(file, max) : [];
+  if (fromPython.length) return fromPython;
   try {
     const out = execSync(
       `ffmpeg -hide_banner -i ${JSON.stringify(file)} -vf "select='gt(scene,${threshold})',showinfo" -vsync vfr -f null - 2>&1`,
@@ -190,6 +193,26 @@ function sceneTimes(file, threshold = 0.3, max = 40) {
       if (ts.length >= max) break;
     }
     return [...new Set(ts.map((x) => Math.round(x)))].sort((a, b) => a - b);
+  } catch { return []; }
+}
+
+/** 用 PySceneDetect 找转场（装了就用，每帧降采样到 320 宽省内存） */
+function sceneTimesPy(file, max = 40) {
+  try {
+    const py = `
+import json, sys
+from scenedetect import open_video, SceneManager
+from scenedetect.detectors import ContentDetector
+v = open_video(sys.argv[1])
+sm = SceneManager()
+sm.add_detector(ContentDetector(threshold=27.0, min_scene_len=15))
+# 跳帧检测：每 3 帧看 1 帧，速度约三倍，转场位置仍够准
+sm.detect_scenes(v, show_progress=False, frame_skip=3)
+print(json.dumps([round(tc[0].get_seconds(), 1) for tc in sm.get_scene_list()]))
+`;
+    const out = execFileSync('python3', ['-c', py, file], { timeout: 180000, maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' });
+    const cuts = JSON.parse(out.trim() || '[]').filter((t) => t > 2).slice(0, max);
+    return [...new Set(cuts.map((x) => Math.round(x)))].sort((a, b) => a - b);
   } catch { return []; }
 }
 
@@ -271,7 +294,7 @@ export async function realFrames(bvid, { cid, durSec = 0, want = 12, qn = 64 } =
   if (!ready) { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} return null; }
 
   const total = dur > 0 ? dur : 0;
-  const scenes = sceneTimes(src);                 // 转场时间点（先有文件才能扫）
+  const scenes = sceneTimes(src, 0.3, 40, total);  // 转场时间点（>90 秒才扫，否则均匀）
   const cand = candidateTimes(total, n * 2, scenes);
   const useless = uselessSeconds(bvid);          // 她标过的"白给"帧（按序号，对应下一次同一视频的候选）
   // 把整段分成 n 个时间段，每段里挑一张最有信息的——保证覆盖，又不留空段
