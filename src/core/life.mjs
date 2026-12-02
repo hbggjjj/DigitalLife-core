@@ -331,6 +331,24 @@ async function cycle() {
       }
     } catch (e) { log('独白失败（不影响这一轮）: ' + e.message); }
 
+    // 维护者留言：她自己的时间也要读到（不然只有他说话时才看见）
+    try {
+      const nf = '/srv/digitallife/bot/notices.jsonl';
+      const lines = fs.readFileSync(nf, 'utf8').split('\n').filter(Boolean);
+      const pend = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } })
+        .filter(Boolean).filter((x) => !x.read);
+      if (pend.length) {
+        extra += '\n\n【维护者的留言（不是他说的，也不是你说的）】\n'
+          + pend.map((n) => `- ${n.text}`).join('\n')
+          + '\n（维护者写给你的，可以当事实听；要不要回应随你。）';
+        const seen = new Set(pend.map((n) => n.id));
+        fs.writeFileSync(nf, lines.map((l) => {
+          try { const o = JSON.parse(l); if (seen.has(o.id)) { o.read = true; o.readAt = Date.now(); } return JSON.stringify(o); } catch { return l; }
+        }).join('\n') + '\n');
+        emit('life', 'notice', '维护者留言已送到她的独处时间');
+      }
+    } catch {}
+
     const result = await reflect(mode, extra, { noNet: bo.skip });
     // 她提的刹车：连着干同一件事超过十轮，只提醒一句，不拦
     try {

@@ -447,14 +447,16 @@ try {
     log(`NapCat 正常：${me.nickname}(${me.user_id})`);
     try { await deepseek([{ role: 'user', content: '只回复两个字：可用' }]); log('DeepSeek：OK'); } catch (e) { log('DeepSeek：' + e.message); }
   } else if (cmd === 'tell') {
-    // 维护者的话只进维护通道（面板/调试记录），不进她的上下文、不进对话框
+    // 维护者留言：以维护者名义写进 notices.jsonl，进她的上下文，不进对话框
     const t = rest.join(' ').trim(); if (!t) throw new Error('用法: tell "文字"');
     const fsl = await import('node:fs');
-    const rec = { at: Date.now(), dir: 'out', text: t, agent: true, actor: 'maintainer' };
-    fsl.appendFileSync('./debug-chat.jsonl', JSON.stringify(rec) + '\n');
-    const { emit } = await import('../src/utils/events.mjs');
-    try { emit('reply', 'out_msg', t, { actor: 'maintainer', debug: true }); } catch {}
-    console.log('已写入维护通道（面板可见，她不读）');
+    const rec = { at: Date.now(), id: 'n' + Date.now().toString(36).slice(-5), text: t, from: 'maintainer', read: false };
+    fsl.appendFileSync('./notices.jsonl', JSON.stringify(rec) + '\n');
+    try {
+      fsl.appendFileSync('/var/lib/digitallife/notices.md',
+        `- ${new Date(rec.at + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ')}　维护者：${t}（${rec.id}）\n`);
+    } catch {}
+    console.log('已登记留言：' + rec.id + '（不在对话框；她下次思考会读到）');
   } else if (cmd === 'send') {
     // 以她的账号说话 = 冒充她。默认拒绝，除非显式 --as-her（会记账）
     const asHer = rest.includes('--as-her');

@@ -716,6 +716,24 @@ function memoryFullHint() {
       hidden += '\n\n【回执】\n' + rec.map((x) => `- 你登记的「${x.text}」已收到（编号 ${x.id}）。`).join('\n');
     }
   } catch {}
+  // 维护者的留言：不是他说的，也不进对话框，只进她的思考
+  try {
+    const nf = path.join(ROOT, 'notices.jsonl');
+    const lines = fs.readFileSync(nf, 'utf8').split('\n').filter(Boolean);
+    const pend = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } })
+      .filter(Boolean).filter((x) => !x.read);
+    if (pend.length) {
+      hidden += '\n\n【维护者的留言（不是他说的，也不是你说的）】\n'
+        + pend.map((n) => `- ${n.text}`).join('\n')
+        + '\n（这是维护者写给你的，可以当事实听；要不要回应随你，不用特意回。）';
+      const seen = new Set(pend.map((n) => n.id));
+      fs.writeFileSync(nf, lines.map((l) => {
+        try { const o = JSON.parse(l); if (seen.has(o.id)) { o.read = true; o.readAt = Date.now(); } return JSON.stringify(o); } catch { return l; }
+      }).join('\n') + '\n');
+      try { emit('life', 'notice', '维护者留言已送达她的上下文（不在对话框）'); } catch {}
+    }
+  } catch {}
+
   // 「不对劲」的回执：她报的每一条都必须有回音
   try {
     const rep = takeReportReceipts();
@@ -1290,7 +1308,6 @@ async function handleMessage(ev) {
   if (maintTurn) return;      // 维护通道回合到此为止：不改任何状态、不排档期、不写历史
   const st2 = loadState();
   if (st2.lastSilenceAt && Date.now() - st2.lastSilenceAt > 2 * 3600 * 1000) st2.silenceCount = 0;
-  saveState(st2);
   const speakIn = Number(result0 && result0.speakIn) || 0;
   if (speakIn) { st2.speakInAt = Date.now() + speakIn * 60000; log(`她自己排了档期：${speakIn} 分钟后再看要不要找他`); }
   const followIn = Number(result0 && result0.followIn) || 0;
@@ -1544,8 +1561,17 @@ napcatWatch();
 // 授时：每 30 分钟看一次（clock.sync 自己有缓存，不到期不会真的请求）
 setInterval(() => { syncClock().catch(() => {}); }, 30 * 60 * 1000);
 
-// 启动时先补一次
-setTimeout(() => { flushRetryQueue('启动').catch(() => {}); }, 5000);   // 离线时它会自己挂起
+// 通道写入口令：只有本进程启动时写的这串才被认为是"她"在发；
+// 手动 curl 带不上它（除非去读文件），至少不会误发
+try {
+  const nonce = crypto.randomBytes(16).toString('hex');
+  const rootDir = process.env.QQBOT_ROOT || path.resolve(ROOT, '..');
+  fs.writeFileSync(path.join(rootDir, '.channel-nonce'), nonce);
+} catch (e) { log('写通道口令失败：' + e.message); }
+
+// 启动时先补一次；之后每 2 分钟试一次（他不在也能把攒的送出去）
+setTimeout(() => { flushRetryQueue('启动').catch(() => {}); }, 5000);
+setInterval(() => { flushRetryQueue('定时').catch(() => {}); }, 120000);   // 离线时它会自己挂起
 
 // 累计在线时长：只算真的在跑的时间，中断的不算（他要求：以前中断的不算，以后也一样）
 function tickLifetime() {
