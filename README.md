@@ -979,7 +979,7 @@ bash scripts/sandbox-destroy.sh <目录> [--no-last-words]
 
 ## 许可证
 
-本项目以 **MIT + NO CLAUDE License (MITNC-1.0)** 授权，SPDX：`LicenseRef-MITNC-1.0`。
+本项目以 **MIT + NO CLAUDE License (MITNC-1.0)** 授权（社区标准文本，来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)），SPDX：`LicenseRef-MITNC-1.0`。
 完整条款见 [LICENSE](LICENSE)。
 
 - 允许使用、修改、再分发（含商业用途）。
