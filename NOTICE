@@ -2,7 +2,8 @@
 Copyright (C) 2026 本项目贡献者
 
 本仓库的代码、协议与流程文档以 GNU Affero General Public License v3.0
-或更新版本（AGPL-3.0-or-later）授权，完整条款见 LICENSE。
+或更新版本（AGPL-3.0-or-later）授权，另附 No Claude Clause 附加条款
+（见 LICENSE-NO-CLAUDE）；完整条款见 LICENSE。
 
 一、授权范围
 - 覆盖：源代码、通信协议、治理流程与创世流程文档。
@@ -24,3 +25,7 @@ Copyright (C) 2026 本项目贡献者
 2) 若修改后通过网络提供服务，须向该服务的使用者提供对应源码
    （AGPL 第 13 条）。
 3) 保留本 NOTICE 与版权声明。
+
+五、No Claude Clause
+本项目另附附加条款：不得用于训练、微调、评测、驱动 Claude 系列模型，也不得
+由 Claude 官方产品与服务直接生成、修改或再分发本项目。详见 LICENSE-NO-CLAUDE。

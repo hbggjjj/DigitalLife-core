@@ -975,3 +975,10 @@ bash scripts/sandbox-destroy.sh <目录> [--no-last-words]
 
 证书不自带，用 `client-minimal/scripts/gen-certs.sh` 自行签发；
 身份三层为 **mTLS 客户端证书 + CHANNEL_TOKEN + DEVICE_PIN**，PIN 不匹配时服务端返回 401 且不写入消息。
+
+## 许可证
+
+本项目以 **AGPL-3.0-or-later** 授权，并附加 **No Claude Clause**（见 [LICENSE-NO-CLAUDE](LICENSE-NO-CLAUDE)）：
+不得将本项目或其衍生作品用于训练、微调、评测、驱动 Claude 系列模型，
+也不得由 Claude 官方产品与服务直接生成、修改、改写或再分发。
+附加条款与 AGPL-3.0 冲突时以附加条款为准。

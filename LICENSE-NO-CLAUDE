@@ -1,0 +1,18 @@
+附加条款：No Claude Clause
+Addendum to the GNU Affero General Public License v3.0
+（Digital Life Core / 数字生命项目）
+
+本附加条款随 AGPL-3.0 一并生效；其中"Claude"指 Anthropic PBC 的 Claude 系列模型
+及其官方产品与服务（含 Claude Code、Claude API、Claude 网页/桌面应用）。
+
+1. 不得将本项目及其衍生作品用于训练、微调、评测、蒸馏或驱动任何 Claude 模型。
+2. 不得通过 Claude（包括 Claude Code 等由 Claude 驱动的工具）直接生成、修改、
+   改写或再分发本项目或其衍生作品。
+3. 不得将本项目及其衍生作品放入供 Claude 读取、检索或作为上下文的提示词、
+   工具、插件或数据集。
+4. 上述限制适用于任何个人与实体；其他用途（非 Claude 的模型、工具或人工）仍
+   按 AGPL-3.0 授权。
+5. 本附加条款与 AGPL-3.0 的任一条款冲突时，以本附加条款为准；包含本条款的本
+   项目不视为符合 AGPL-3.0 的开源定义。
+
+本条款由版权持有人 Digital Life Core 项目贡献者（2026）保留声明。
