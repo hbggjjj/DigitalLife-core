@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 它自己的时间：不做同一套流程，自己挑事情做；顺手维护心情和记忆
 import fs from 'node:fs';
 import os from 'node:os';

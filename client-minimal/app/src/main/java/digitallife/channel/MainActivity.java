@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 package digitallife.channel;
 
 import android.app.Activity;

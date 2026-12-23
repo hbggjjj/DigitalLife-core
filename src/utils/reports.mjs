@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 「不对劲」：她报告"规则都合规，但我这里坏了"。
 // 不进需求池（wish），也不等于操作失败（swallowed）——它进审计流程，必须有结论。
 import fs from 'node:fs';

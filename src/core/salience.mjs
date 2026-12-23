@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 记忆重量：没有显式标记时，按文字里的情绪/关系信号估一个 W1-W5。
 // 只用于"哪些更容易被想起"，不删任何条目。
 import fs from 'node:fs';

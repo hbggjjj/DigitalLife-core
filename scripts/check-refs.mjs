@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 粗粒度引用检查：找"调用了但没定义/没 import"的名字。
 // 目的不是做类型检查，是拦住"加了新模块但忘了 import"这类致命遗漏。
 import fs from 'node:fs';

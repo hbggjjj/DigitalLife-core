@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 自建 IM 通道（协议见 docs/CHANNEL-PROTOCOL.md）
 // 只做"收发 + 判活"，不碰她的心智。
 import { BaseAdapter } from './base.mjs';

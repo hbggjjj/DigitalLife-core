@@ -1,5 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 # 一键自检：全部只读，不改任何东西。约 5–10 秒。
 set -u
 cd /srv/digitallife || exit 1

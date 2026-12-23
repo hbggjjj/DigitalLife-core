@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 视频画面：用 B 站自带的预览雪碧图抽帧，交给她的多模态调用。
 // 她看到的是几个不同时间点的画面（连环画），不是连续动作。
 import fs from 'node:fs';

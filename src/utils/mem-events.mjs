@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 记忆事件：只追加，记录"程序确实做过的事"。
 //   injected  —— 这条记忆被放进了本轮提示词
 //   retrieved —— 检索/重排把它挑了出来（recall、rerank）

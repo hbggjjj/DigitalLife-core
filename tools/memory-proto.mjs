@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 只读原型：拿现有 memory.md 算激活度、做检索、看上下文会选到哪些。
 // 不写任何文件，不改运行逻辑。
 // 用法：node tools/memory-proto.mjs [life目录] [查询词]

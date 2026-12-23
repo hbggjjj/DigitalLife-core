@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 双人通道：只有四个动作——下行推送、上行发送、增量拉历史、已读回执。
 // 没有账号、没有群、没有好友、没有多端同步。存储就是 append-only 的 messages.jsonl。
 // 和 service 分开跑（7790），通道崩了历史还在，她的进程不受影响。

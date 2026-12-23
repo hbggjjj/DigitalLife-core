@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 静默失败的收据：
 //   facts   —— 系统侧：她这一轮请求了、但没被执行的动作（结构化事实）
 //   receipt —— 她侧：她自己登记的 swallowed，下一轮必须看到回执

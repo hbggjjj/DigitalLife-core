@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 用历史日志推算"累计存在时长"（长间隔也计入；不是在线时长）。
 // 规则：
 //   1) 相邻事件 ≤60 分钟 → 认为一直在跑（覆盖她 20–60 分钟的作息）

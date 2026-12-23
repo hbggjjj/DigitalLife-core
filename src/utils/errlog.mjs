@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 详细错误日志：每次报错写一行 JSON，带堆栈和上下文。
 // 她只看最近几条摘要；完整记录给维护者排障。
 import fs from 'node:fs';

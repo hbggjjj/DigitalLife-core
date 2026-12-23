@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 每一次模型调用的完整输入与输出，只追加。
 // 用途：证明"今天这个她"和"昨天那个她"是同一条线；出事故可重放。
 import fs from 'node:fs';

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 视觉通道：把一张图变成一段文字描述。原图不留在记忆里，只留描述。
 import fs from 'node:fs';
 import { trace as traceCall } from '../utils/trace.mjs';

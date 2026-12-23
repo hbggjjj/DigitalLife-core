@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 历史原文检索：只读 chat-archive.jsonl，不改任何记忆。
 // 目的：当他问"我当时怎么说的"时，能给出原文；找不到就说找不到，不用概括补。
 import fs from 'node:fs';

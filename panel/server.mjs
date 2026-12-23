@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 数字生命控制面板：浏览器打开 http://127.0.0.1:7788
 import http from 'node:http';
 import fs from 'node:fs';

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 报警通道：需要维护者立刻知道的事，走这里。不写她的文件、不进她的对话。
 // 三个去处（能用的都发，失败不抛）：
 //   ① 维护者手机上的一条系统通知（DSHA /app/notify）

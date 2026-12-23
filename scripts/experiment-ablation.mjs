@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 记忆反事实实验：只读 trace，只改内存里的字符串，不写她的任何文件。
 // 用法：node scripts/experiment-ablation.mjs <trace-at> "<要删的记忆片段>" "<提问>" [次数]
 import fs from 'node:fs';

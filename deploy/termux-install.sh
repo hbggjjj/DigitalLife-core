@@ -1,5 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 # 安卓自建：Termux + proot Ubuntu 上装一套"她"。
 # 在 Termux 里执行：
 #   pkg update && pkg install -y proot-distro

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 主动开口：不用定时器，用「冲动值」决定要不要说话
 import fs from 'node:fs';
 import dns from 'node:dns';

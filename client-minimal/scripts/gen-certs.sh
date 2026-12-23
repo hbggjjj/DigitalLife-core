@@ -1,5 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 # 给双人通道签一套证书：服务端 + 客户端（双向 TLS）。
 # 用法：
 #   ./gen-certs.sh <服务器公网IP> [备用IP或域名]

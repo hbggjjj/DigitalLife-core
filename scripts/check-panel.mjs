@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 面板自检：把页面里的每个 <script> 抽出来做语法检查，防止 HTML 插进 JS 里这种错。
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

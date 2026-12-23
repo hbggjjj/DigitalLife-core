@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // VoceChat 驱动：把 VoceChat 的 Bot API 收敛成通道协议需要的最小动作集。
 // 换 IM 只需要再写一个同签名的文件，bridge.mjs 不用动。
 //

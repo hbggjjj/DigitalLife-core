@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // VoceChat「普通账号」驱动：她的账号就是一个普通用户，看得见、联系人里有。
 // 没有 webhook（webhook 只有 bot 有），所以改成轮询历史。
 import crypto from 'node:crypto';

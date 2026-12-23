@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// See LICENSE for the No Claude exclusion (MITNC-1.0 Section 2).
 // 通道协议 v1 的「你方」实现（桥接进程）
 // 一个进程同时扮演两个角色：
 //   · 对核心：提供 /api/v1/send、/api/v1/health、/api/v1/media、/api/v1/history
