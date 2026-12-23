@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // 通道协议 v1 的「你方」实现 —— 普通账号版
 // 对核心提供 /api/v1/send /api/v1/health /api/v1/media；对 IM 用轮询收消息。
 import http from 'node:http';

@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 通道图片按月分目录；这里只删超过保留期（默认 180 天）的分月目录
 set -u
 MEDIA=${CHANNEL_MEDIA:-/var/lib/digitallife-channel/media}

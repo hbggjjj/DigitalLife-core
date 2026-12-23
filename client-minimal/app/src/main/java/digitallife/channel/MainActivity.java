@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 package digitallife.channel;
 
 import android.app.Activity;

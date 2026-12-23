@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // 内心独白：只写给她自己看，不发出去。
 // 目的不是让她少说话，是让她先把情绪消化一遍，再决定要不要开口。
 import fs from 'node:fs';

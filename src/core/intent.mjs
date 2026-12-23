@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // 判断"他是不是在问过去某句具体的话"，并抽出检索用的线索（话题 / 时间 / 说话人）。
 // 先用便宜的信号筛一遍，再用一次极小的模型调用确认；模型不可用时退回信号判断。
 import fs from 'node:fs';

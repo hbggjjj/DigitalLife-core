@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 把超过 N 天的 trace 按天压成 .gz（默认 30 天，保留原文件名+.gz）
 set -u
 DIR=${LIFE_DIR:-/var/lib/digitallife}/trace

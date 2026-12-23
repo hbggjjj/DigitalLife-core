@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 给双人通道签一套证书：服务端 + 客户端（双向 TLS）。
 # 用法：
 #   ./gen-certs.sh <服务器公网IP> [备用IP或域名]

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // 自动回复：快通道秒回 + 分段连发 + 打字延迟 + 偶尔已读不回
 import http from 'node:http';
 import fs from 'node:fs';
